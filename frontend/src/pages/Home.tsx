@@ -5,6 +5,7 @@ import { BeadNav } from '@/components/portfolio/BeadNav'
 import { Hero } from '@/components/portfolio/Hero'
 import { About } from '@/components/portfolio/About'
 import { Work } from '@/components/portfolio/Work'
+import { Pause } from '@/components/portfolio/Pause'
 import { Projects } from '@/components/portfolio/Projects'
 import { Education } from '@/components/portfolio/Education'
 import { Awards } from '@/components/portfolio/Awards'
@@ -21,6 +22,7 @@ export default function Home() {
         <Hero />
         <About />
         <Work />
+        <Pause />
         <Projects />
         <Education />
         <Awards />

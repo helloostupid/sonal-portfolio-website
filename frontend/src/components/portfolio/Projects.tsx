@@ -135,10 +135,10 @@ export function Projects() {
 
   return (
     <section ref={root} id="projects" className={`ruled relative bg-sun ${stacked ? '' : 'h-[260svh]'}`}>
-      <div className={stacked ? 'relative py-16' : 'sticky top-0 flex h-svh flex-col overflow-hidden lg:block'}>
-        <div ref={host} {...swipe} className={stacked ? 'relative h-64' : 'relative mt-16 h-[25%] shrink-0 touch-pan-y max-lg:[@media(max-height:740px)]:mt-14 max-lg:[@media(max-height:740px)]:h-[18%] lg:mt-0 lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto lg:w-1/2'} />
+      <div className={stacked ? 'relative py-16' : 'sticky top-0 flex h-svh flex-col max-lg:overflow-hidden lg:block'}>
+        <div ref={host} {...swipe} className={stacked ? 'relative h-64' : 'relative mt-16 h-[25%] shrink-0 touch-pan-y max-lg:[@media(max-height:740px)]:mt-14 max-lg:[@media(max-height:740px)]:h-[18%] lg:mt-0 lg:absolute lg:-top-[45%] lg:bottom-0 lg:left-0 lg:h-auto lg:w-1/2'} />
         <div className={`shell relative flex w-full flex-col justify-center ${stacked ? '' : 'min-h-0 flex-1 pb-8 lg:h-full lg:max-w-none lg:pr-24 lg:pb-0 lg:pl-[54%] *:lg:max-w-[42rem]'}`}>
-          <h2 className="mb-4 text-[clamp(2.3rem,5vw,4.8rem)] leading-none tracking-[-0.02em] text-balance max-sm:text-[1.95rem] sm:mb-8 short:mb-3 lg:short:text-5xl">Three projects, one rod</h2>
+          <h2 className="mb-4 text-[clamp(2.3rem,5vw,4.8rem)] leading-none tracking-[-0.02em] text-balance max-sm:text-[1.95rem] sm:mb-8 short:mb-3 lg:short:text-5xl">Projects</h2>
           <ProjectList projects={projects} active={active} target={textAt} instant={stacked} onPick={pick}>
             {(p) => (
               <>

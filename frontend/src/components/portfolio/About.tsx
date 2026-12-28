@@ -47,7 +47,6 @@ function Ratings() {
       </div>
       <div>
         <h3 className="max-w-md text-4xl leading-[1.08] tracking-[-0.015em] sm:text-5xl">My contest ratings, on an abacus</h3>
-        <p className="mt-4 max-w-md text-lg leading-relaxed sm:text-xl">Tap a rating to see it in beads, or tap the beads to make a number of your own.</p>
         <ul className="mt-8 border-t-2 border-ink">
           {about.ratings.map((r) => (
             <li key={r.site} className="border-b-2 border-ink">

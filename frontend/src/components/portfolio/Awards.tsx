@@ -6,13 +6,13 @@ type Point = readonly [number, number]
 type Curve = { formula: string; end: number; at: (t: number) => [number, number] }
 const { sin, cos, PI } = Math
 
-// One plotted curve per award, in the same order as portfolioData.
-const CURVES: Curve[] = [
-  { formula: 'x = sin 3t, y = sin 4t', end: 2 * PI, at: (t) => [sin(3 * t), sin(4 * t)] },
-  { formula: 'x = 16 sin³t, y = 13 cos t − 5 cos 2t − 2 cos 3t − cos 4t', end: 2 * PI, at: (t) => [16 * sin(t) ** 3, 13 * cos(t) - 5 * cos(2 * t) - 2 * cos(3 * t) - cos(4 * t)] },
-  { formula: 'r = cos 5θ', end: PI, at: (t) => [cos(5 * t) * cos(t), cos(5 * t) * sin(t)] },
-  { formula: 'x = 2 cos t + 5 cos ⅔t, y = 2 sin t − 5 sin ⅔t', end: 6 * PI, at: (t) => [2 * cos(t) + 5 * cos((2 * t) / 3), 2 * sin(t) - 5 * sin((2 * t) / 3)] },
-]
+// Each award names its curve in portfolioData.
+const CURVES: Record<Achievement['curve'], Curve> = {
+  knot: { formula: 'x = sin 3t, y = sin 4t', end: 2 * PI, at: (t) => [sin(3 * t), sin(4 * t)] },
+  heart: { formula: 'x = 16 sin³t, y = 13 cos t − 5 cos 2t − 2 cos 3t − cos 4t', end: 2 * PI, at: (t) => [16 * sin(t) ** 3, 13 * cos(t) - 5 * cos(2 * t) - 2 * cos(3 * t) - cos(4 * t)] },
+  flower: { formula: 'r = cos 5θ', end: PI, at: (t) => [cos(5 * t) * cos(t), cos(5 * t) * sin(t)] },
+  star: { formula: 'x = 2 cos t + 5 cos ⅔t, y = 2 sin t − 5 sin ⅔t', end: 6 * PI, at: (t) => [2 * cos(t) + 5 * cos((2 * t) / 3), 2 * sin(t) - 5 * sin((2 * t) / 3)] },
+}
 const N = 480
 
 function plot({ end, at }: Curve) {
@@ -91,10 +91,10 @@ export function Awards() {
   return (
     <section id="achievements" className="graph-pink relative bg-blush">
       <div className="shell py-24 lg:py-36">
-        <h2 className="text-[clamp(2.4rem,5.600vw,5.4rem)] leading-[1.02] tracking-[-0.02em]">Awards, one curve each</h2>
+        <h2 className="text-[clamp(2.4rem,5.600vw,5.4rem)] leading-[1.02] tracking-[-0.02em]">A few wins</h2>
         <ul className="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-20">
-          {achievements.map((a, i) => (
-            <Award key={a.id} item={a} curve={CURVES[i % CURVES.length]} />
+          {achievements.map((a) => (
+            <Award key={a.id} item={a} curve={CURVES[a.curve]} />
           ))}
         </ul>
       </div>

@@ -13,8 +13,11 @@ Sonal's portfolio. The design was chosen from four directions: "Plot of a bow" (
 - In Work, clicking a peak or its label opens that job. Peaks not reached yet are low hills, and a peak stays up once reached.
 - `ProjectList` drives the project text from scroll with transforms and clip-path. Do not go back to animating `height: auto`.
 - Education is three bead tabs named Graduation, HSC and SSC (Sonal's own terms), each with full details on click.
+- `Pause` is a calm white band between Work and Projects, because stripes straight into yellow was too much. Keep it quiet.
 - Backgrounds are always graph paper (`graph-*`) or ruled lines (`ruled`). Sections meet in hard edges, no gradients.
 - Sonal likes Barbie, Hello Kitty, maths and the abacus. Keep that as mood (bows, gloss, pink) and never use the actual characters or logos.
+- Copy: plain and personal, never braggy. Sonal prefers no comma before "and" in lists.
+- Headings are plain ("Where I’ve worked", "Projects", "A few wins"). Avoid the clever "thing, twist" pattern.
 - Headings are sentence case, with no small label above them.
 
 ## Structure (inside `frontend/`)
