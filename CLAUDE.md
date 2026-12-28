@@ -35,6 +35,9 @@ Sonal's portfolio. The design was chosen from four directions: "Plot of a bow" (
 ## Check before finishing
 `cd frontend && yarn build`
 
+## Deploy
+`.github/workflows/deploy.yml` publishes `main` at the root and the `old-portfolio` branch under `/old/`. Keep `old-portfolio`: the deploy fails without it.
+
 ## Open items
 - SQLchemy links to the GitHub profile until its repo is ready (marked `REPLACE`). The tax law project links to its paper only.
 - `src/components/ui/` is unused starter code from the original template.

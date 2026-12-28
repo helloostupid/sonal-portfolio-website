@@ -9,29 +9,51 @@ permissions:
   pages: write
   id-token: write
 
+# Builds two sites into one: this branch at the main address, and the
+# old-portfolio branch under /old/. To retire the old site, delete the steps
+# marked "Old site".
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Old site - checkout
+        uses: actions/checkout@v4
+        with:
+          ref: old-portfolio
+          path: old-site
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: yarn
-          cache-dependency-path: frontend/yarn.lock
+          cache-dependency-path: |
+            frontend/yarn.lock
+            old-site/frontend/yarn.lock
 
       - name: Install dependencies
+        working-directory: frontend
         run: yarn install --frozen-lockfile
 
       - name: Build app
+        working-directory: frontend
         run: yarn build
+
+      - name: Old site - install and build
+        working-directory: old-site/frontend
+        run: |
+          # Two leftover editor plugins from an outside host. The site never uses them,
+          # and a failed download there would block both sites.
+          sed -i '/@emergentbase\//d' package.json
+          yarn install
+          yarn build --base=/sonal-portfolio-website/old/
+
+      - name: Old site - place under /old/
+        run: cp -r old-site/frontend/dist frontend/dist/old
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

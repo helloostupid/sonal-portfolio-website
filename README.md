@@ -21,3 +21,8 @@ All text, links, ratings and marks are in `frontend/src/data/portfolioData.ts`. 
 ## Put it live
 
 Pushing to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`). Pushing any other branch does not.
+
+Two sites go live together:
+
+- this one, at https://helloostupid.github.io/sonal-portfolio-website/
+- the previous one, built from the `old-portfolio` branch, at https://helloostupid.github.io/sonal-portfolio-website/old/
