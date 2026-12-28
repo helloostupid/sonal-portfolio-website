@@ -1,7 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // SINGLE SOURCE OF TRUTH — edit this file to update the site.
-// Everything below is realistic PLACEHOLDER content. Search for
-// "REPLACE" and swap in real details without touching any UI code.
+// Search for "REPLACE" for links that still need the real URL.
 // ─────────────────────────────────────────────────────────────
 
 export const identity = {
@@ -12,15 +11,13 @@ export const identity = {
   taglineLines: ['Building software with', 'clarity and intent.'],
   location: 'India', 
   email: 'sonalgholap5820@gmail.com', 
+  resume: `${import.meta.env.BASE_URL}Sonal-Gholap-Resume.pdf`, // replace the file in public/ to update it
   github: 'https://github.com/helloostupid',
   linkedin: 'https://www.linkedin.com/in/sonal-gholap-71437a22a/', 
 }
 
 export const hero = {
-  kicker: 'PORTFOLIO — VOL. 01',
-  availability: 'Open to interesting problems',
-  manifesto:
-    'I work across software, data, and systems. I enjoy problems with no obvious answer, whether they come from production or a competitive programming contest.',
+  intro: "I'm a software engineer. I like pretty things, and I like knowing exactly how they work.",
 }
 
 export const about = {
@@ -36,14 +33,14 @@ export const about = {
     'Outside work, I enjoy competitive programming and problems that require a bit of patience. I like learning new things, digging into unfamiliar systems, and figuring things out as I go.',
   ],
 
-  image: `${import.meta.env.BASE_URL}sonal-img.webp`,
+  image: `${import.meta.env.BASE_URL}sonal.webp`,
 
-  imageAlt: 'Sonal Gholap',
+  imageAlt: 'Sonal in a cream beanie by a river, making a peace sign',
 
-  stats: [
-    { value: '1400+', label: 'Specialist at Codeforces' },
-    { value: '1900+', label: 'LeetCode rating' },
-    { value: '1700+', label: 'CodeChef rating' },
+  ratings: [
+    { site: 'Codeforces', title: 'Specialist', value: 1400 },
+    { site: 'LeetCode', title: 'Knight', value: 1900 },
+    { site: 'CodeChef', title: '3 stars', value: 1700 },
   ],
 
   stack: [
@@ -58,25 +55,6 @@ export const about = {
     'AWS',
     'Azure',
   ],
-}
-
-export const marqueeWords = [
-  'BUILD',
-  'BREAK',
-  'UNDERSTAND',
-  'SOLVE',
-  'LEARN',
-  'REPEAT',
-]
-
-export interface WorkRole {
-  id: string
-  company: string // REPLACE: real companies
-  position: string
-  duration: string
-  description: string
-  impact: string
-  tech: string[]
 }
 
 export interface WorkRole {
@@ -151,22 +129,6 @@ export interface Project {
   index: string
   title: string
   subtitle: string
-  blurb: string // 1-2 lines shown on the gallery card itself
-  year: string
-  image: string
-  tags: string[]
-  overview: string
-  role: string
-  highlights: string[]
-  link?: string // REPLACE: live URL
-  repo?: string // REPLACE: repo URL
-}
-
-export interface Project {
-  id: string
-  index: string
-  title: string
-  subtitle: string
   blurb: string
   year: string
   image: string
@@ -188,7 +150,7 @@ export const projects: Project[] = [
     blurb:
       'A C++ relational database engine covering storage, indexing, query execution, transactions, and crash recovery.',
     year: '2026',
-    image: `${import.meta.env.BASE_URL}/sqlchemy.png`,
+    image: `${import.meta.env.BASE_URL}sqlchemy.png`,
     tags: ['C++', 'Database Systems', 'B+ Trees', 'WAL'],
     overview:
       'A relational database engine built from scratch in C++, with a focus on understanding how database systems work beneath the query interface. The project covers page-based storage, buffer management, indexing, SQL execution, transactions, and recovery.',
@@ -198,7 +160,7 @@ export const projects: Project[] = [
       'B+ Tree indexing and SQL query execution',
       'Write-ahead logging, crash recovery, and concurrency control',
     ],
-    repo: 'https://github.com/helloostupid',
+    repo: 'https://github.com/helloostupid', // profile for now; REPLACE with the SQLchemy repo when it is ready
   },
 
   {
@@ -209,21 +171,20 @@ export const projects: Project[] = [
     blurb:
       'A research project combining retrieval, language models, and multilingual NLP to answer tax-law queries and support personalized financial decisions.',
     year: '2025',
-    image: `${import.meta.env.BASE_URL}/rag.png`,
-    tags: ['Python', 'RAG', 'FAISS', 'Llama 3', 'T5'],
+    image: `${import.meta.env.BASE_URL}rag.png`,
+    tags: ['Python', 'RAG', 'FAISS', 'Phi-3', 'T5'],
     label: 'PUBLISHED RESEARCH · ICSIAIML 2025',
     overview:
-      'An integrated retrieval-augmented generation system for Indian tax law, combining FAISS-based semantic search, language models, multilingual translation, and personalized recommendations. The system retrieves relevant sections of the Income Tax Act and uses them to generate context-aware responses and tax-saving recommendations.',
+      'A virtual tax assistant built on the Phi-3 model with a retrieval-augmented generation architecture. It uses FAISS indexing over Indian Tax Act data to find the relevant sections and give real-time tax-saving guidance.',
     role: 'Research, machine learning and NLP',
     highlights: [
-      '76.4% overall accuracy on tax-law queries',
-      'Personalized tax-efficient investment recommendations based on user profiles',
-      'Fine-tuned T5 translation model achieving a BLEU score of 76',
+      '76% overall accuracy on tax-law queries',
+      'Top 5 personalized tax-saving plans using TF-IDF and cosine similarity, based on income, goals, and risk tolerance',
+      'Fine-tuned T5 model for English-Hindi translation, with a BLEU score of 76',
       'Published in the Proceedings of ICSIAIML 2025',
     ],
     link:
       'https://www.atlantis-press.com/proceedings/icsiaiml-25/126021177',
-    repo: 'https://github.com/helloostupid',
   },
 
   {
@@ -234,7 +195,7 @@ export const projects: Project[] = [
     blurb:
       'A computer vision project for recognizing Indian Sign Language gestures and translating them into accessible language outputs.',
     year: '2024',
-    image: `${import.meta.env.BASE_URL}/sign-language.png`,
+    image: `${import.meta.env.BASE_URL}sign-language.png`,
     tags: ['Python', 'Computer Vision', 'OpenCV', 'Machine Learning'],
     overview:
       'A sign language recognition project focused on using computer vision and machine learning to recognize Indian Sign Language gestures and make communication more accessible.',
@@ -244,17 +205,15 @@ export const projects: Project[] = [
       'Computer vision pipeline for sign detection',
       'Designed around accessibility and language translation',
     ],
-    repo: 'https://github.com/helloostupid',
+    repo: 'https://github.com/helloostupid/Sign-Language-Recognition',
   },
 ]
 
 export const education = {
-  chapter: '04',
-
   degrees: [
     {
       fig: 'Graduation',
-      degree: 'B.Tech — Computer Science',
+      degree: 'B.Tech in Computer Science',
       school: 'Sardar Patel Institute of Technology',
       period: '2021 — 2025',
       notes:
@@ -302,14 +261,6 @@ export interface Achievement {
   id: string
   serial: string
   icon: 'trophy' | 'code' | 'award' | 'sparkle'
-  title: string 
-  detail: string
-}
-
-export interface Achievement {
-  id: string
-  serial: string
-  icon: 'trophy' | 'code' | 'award' | 'sparkle'
   title: string
   detail: string
 }
@@ -351,27 +302,6 @@ export const achievements: Achievement[] = [
 
 export const contact = {
   chapter: '06',
-  heading: ['LET’S TALK', 'TECH & IDEAS.'],
+  title: 'Let’s talk tech and ideas',
   note: 'I’m always open to interesting problems, thoughtful collaborations, and good conversations.',
 }
-
-export interface ExploreNode {
-  id: string
-  title: string
-  section: 'about' | 'work' | 'projects' | 'education' | 'achievements' | 'contact'
-  glyph: string
-  color: string
-  x: number
-  y: number
-}
-
-export const exploreNodes: ExploreNode[] = [
-  { id: 'origin', title: 'About', section: 'about', glyph: '✦', color: '#E8D5B5', x: 0, y: 0 },
-  { id: 'atelier', title: 'Projects', section: 'projects', glyph: '✧', color: '#8FB4E8', x: 0, y: 0 },
-  { id: 'archive', title: 'Education', section: 'education', glyph: '△', color: '#9CCFB8', x: 0, y: 0 },
-  { id: 'chapters', title: 'Work Experience', section: 'work', glyph: '◈', color: '#C9A7E8', x: 0, y: 0 },
-  { id: 'beacon', title: 'Contact', section: 'contact', glyph: '◉', color: '#F0B8C6', x: 0, y: 0 },
-  { id: 'sanctum', title: 'Achievements', section: 'achievements', glyph: '★', color: '#F0C987', x: 0, y: 0 },
-]
-
-export const world = { width: 2000, height: 1500 }

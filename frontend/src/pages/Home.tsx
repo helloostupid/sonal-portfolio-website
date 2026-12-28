@@ -1,45 +1,32 @@
-import { motion, useScroll, useSpring } from 'motion/react'
-import { Toaster } from '@/components/ui/sonner'
-import { useLenis, scrollToSection } from '@/lib/lenis'
-import { CustomCursor } from '@/components/portfolio/CustomCursor'
-import { NavigationHeader } from '@/components/portfolio/NavigationHeader'
-import { HeroOpening } from '@/components/portfolio/HeroOpening'
-import { Marquee } from '@/components/portfolio/Marquee'
-import { AboutManifesto } from '@/components/portfolio/AboutManifesto'
-import { WorkChapters } from '@/components/portfolio/WorkChapters'
-import { ProjectsGallery } from '@/components/portfolio/ProjectsGallery'
-import { EducationVisual } from '@/components/portfolio/EducationVisual'
-import { AchievementsArtifacts } from '@/components/portfolio/AchievementsArtifacts'
-import { ContactEnding } from '@/components/portfolio/ContactEnding'
+import { useEffect } from 'react'
+import { MotionConfig } from 'motion/react'
+import { ScrollTrigger, useLenis } from '@/lib/lenis'
+import { BeadNav } from '@/components/portfolio/BeadNav'
+import { Hero } from '@/components/portfolio/Hero'
+import { About } from '@/components/portfolio/About'
+import { Work } from '@/components/portfolio/Work'
+import { Projects } from '@/components/portfolio/Projects'
+import { Education } from '@/components/portfolio/Education'
+import { Awards } from '@/components/portfolio/Awards'
+import { Contact } from '@/components/portfolio/Contact'
 
 export default function Home() {
   useLenis(true)
-  const { scrollYProgress } = useScroll()
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 26 })
-
-  const handleNavigate = (id: string) => scrollToSection(id)
+  // Text reflows once the font arrives, so measure the scroll scenes again.
+  useEffect(() => void document.fonts.ready.then(() => ScrollTrigger.refresh()), [])
 
   return (
-    <div data-testid="portfolio-root" className="grain relative min-h-svh">
-      <CustomCursor />
-      <motion.div
-        data-testid="scroll-progress"
-        aria-hidden
-        className="fixed inset-x-0 top-0 z-[110] h-[2px] origin-left bg-gold/70"
-        style={{ scaleX: progress }}
-      />
-      <NavigationHeader onNavigate={handleNavigate} />
+    <MotionConfig reducedMotion="user">
       <main>
-        <HeroOpening />
-        <Marquee />
-        <AboutManifesto />
-        <WorkChapters />
-        <ProjectsGallery />
-        <EducationVisual />
-        <AchievementsArtifacts />
-        <ContactEnding />
+        <Hero />
+        <About />
+        <Work />
+        <Projects />
+        <Education />
+        <Awards />
+        <Contact />
       </main>
-      <Toaster position="bottom-center" />
-    </div>
+      <BeadNav />
+    </MotionConfig>
   )
 }
