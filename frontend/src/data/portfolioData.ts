@@ -17,7 +17,7 @@ export const identity = {
 }
 
 export const hero = {
-  intro: "I'm a software engineer. I like pretty things, and I like knowing exactly how they work.",
+  intro: "I'm a software engineer. I love building things, mostly to find out how they work.",
 }
 
 export const about = {
@@ -25,12 +25,12 @@ export const about = {
   label: 'ABOUT',
 
   quote:
-    'I enjoy understanding how things work, then figuring out how to make them work better.',
+    'I enjoy getting to the bottom of a problem, then finding a better way to solve it.',
 
   paragraphs: [
-    "I'm Sonal, a software developer working across backend systems, data, and machine learning. I enjoy building things from the ground up and understanding what happens beneath the surface.",
+    "I'm Sonal, a software developer working across backend systems, data and machine learning. I enjoy building things from the ground up and understanding what happens beneath the surface.",
 
-    'Outside work, I enjoy competitive programming and problems that require a bit of patience. I like learning new things, digging into unfamiliar systems, and figuring things out as I go.',
+    'Outside work, I enjoy competitive programming and problems that require a bit of patience. I like learning new things, digging into unfamiliar systems and figuring things out as I go.',
   ],
 
   image: `${import.meta.env.BASE_URL}sonal.webp`,
@@ -74,9 +74,9 @@ export const work: WorkRole[] = [
     position: 'Software Developer',
     duration: 'Jul 2025 — Present',
     description:
-      'Building Spring Boot REST APIs and automation workflows for internal reporting platforms. Working across microservices, data onboarding, testing, and production fixes.',
+      'Building Spring Boot REST APIs and automation workflows for internal reporting platforms. Working across microservices, data onboarding, testing and production fixes.',
     impact:
-      'Onboarded multiple datasets to Hadoop-based reporting, improved code coverage by 60%, reduced disk utilization from 90%+ to ~80%, and cut manual file-upload effort by 50%.',
+      'Onboarded multiple datasets to Hadoop-based reporting, improved code coverage by 60%, reduced disk utilization from 90%+ to ~80% and cut manual file-upload effort by 50%.',
     tech: [
       'Java',
       'Spring Boot',
@@ -93,7 +93,7 @@ export const work: WorkRole[] = [
     position: 'Data Scientist Intern',
     duration: 'Jan 2025 — Jun 2025',
     description:
-      'Investigated rising energy costs using statistical analysis, machine learning, and optimization. Built models on six years of hourly boiler sensor data.',
+      'Investigated rising energy costs using statistical analysis, machine learning and optimization. Built models on six years of hourly boiler sensor data.',
     impact:
       'Achieved 89% R² and 9% MAPE for natural gas consumption prediction, integrating the model into an optimization framework that delivered €390K in cost savings.',
     tech: [
@@ -113,7 +113,7 @@ export const work: WorkRole[] = [
     description:
       'Worked on automation and database tooling for technology operations, from AutoSys job analysis to SQL-based production workflows.',
     impact:
-      'Reduced manual AutoSys job analysis by 70%, improved dependency management efficiency by 40%, and built a PL/SQL algorithm that made cashflow deletion 87.5% faster.',
+      'Reduced manual AutoSys job analysis by 70%, improved dependency management efficiency by 40% and built a PL/SQL algorithm that made cashflow deletion 87.5% faster.',
     tech: [
       'Bash',
       'AutoSys',
@@ -148,17 +148,17 @@ export const projects: Project[] = [
     title: 'SQLchemy',
     subtitle: 'A relational database built from scratch',
     blurb:
-      'A C++ relational database engine covering storage, indexing, query execution, transactions, and crash recovery.',
+      'A C++ relational database engine covering storage, indexing, query execution, transactions and crash recovery.',
     year: '2026',
     image: `${import.meta.env.BASE_URL}sqlchemy.png`,
     tags: ['C++', 'Database Systems', 'B+ Trees', 'WAL'],
     overview:
-      'A relational database engine built from scratch in C++, with a focus on understanding how database systems work beneath the query interface. The project covers page-based storage, buffer management, indexing, SQL execution, transactions, and recovery.',
+      'A relational database engine built from scratch in C++, with a focus on understanding how database systems work beneath the query interface. The project covers page-based storage, buffer management, indexing, SQL execution, transactions and recovery.',
     role: 'Solo build — database architecture and implementation',
     highlights: [
       'Page-based storage engine with disk persistence and buffer pool',
       'B+ Tree indexing and SQL query execution',
-      'Write-ahead logging, crash recovery, and concurrency control',
+      'Write-ahead logging, crash recovery and concurrency control',
     ],
     repo: 'https://github.com/helloostupid', // profile for now; REPLACE with the SQLchemy repo when it is ready
   },
@@ -169,7 +169,7 @@ export const projects: Project[] = [
     title: 'RAG for Tax Law Assistance',
     subtitle: 'Retrieval-augmented generation for Indian tax law',
     blurb:
-      'A research project combining retrieval, language models, and multilingual NLP to answer tax-law queries and support personalized financial decisions.',
+      'A research project combining retrieval, language models and multilingual NLP to answer tax-law queries and support personalized financial decisions.',
     year: '2025',
     image: `${import.meta.env.BASE_URL}rag.png`,
     tags: ['Python', 'RAG', 'FAISS', 'Phi-3', 'T5'],
@@ -179,7 +179,7 @@ export const projects: Project[] = [
     role: 'Research, machine learning and NLP',
     highlights: [
       '76% overall accuracy on tax-law queries',
-      'Top 5 personalized tax-saving plans using TF-IDF and cosine similarity, based on income, goals, and risk tolerance',
+      'Top 5 personalized tax-saving plans using TF-IDF and cosine similarity, based on income, goals and risk tolerance',
       'Fine-tuned T5 model for English-Hindi translation, with a BLEU score of 76',
       'Published in the Proceedings of ICSIAIML 2025',
     ],
@@ -217,7 +217,7 @@ export const education = {
       school: 'Sardar Patel Institute of Technology',
       period: '2021 — 2025',
       notes:
-        'Built a strong foundation in computer science, with a focus on software engineering, algorithms, databases, and machine learning. Graduated with a CGPA of 8.39/10.0.',
+        'Built a strong foundation in computer science, with a focus on software engineering, algorithms, databases and machine learning. Graduated with a CGPA of 8.39/10.0.',
       modules: [
         'Algorithms',
         'Database Systems',
@@ -259,6 +259,7 @@ export const education = {
 
 export interface Achievement {
   id: string
+  curve: 'knot' | 'heart' | 'flower' | 'star'
   serial: string
   icon: 'trophy' | 'code' | 'award' | 'sparkle'
   title: string
@@ -267,15 +268,8 @@ export interface Achievement {
 
 export const achievements: Achievement[] = [
   {
-    id: 'ach-1',
-    serial: 'ART.01',
-    icon: 'code',
-    title: 'Competitive Programming',
-    detail:
-      'LeetCode Knight (1900+), CodeChef 3★ (1700+), and Codeforces Specialist (1400+). Competitive programming is where I keep my algorithms and problem-solving sharp.',
-  },
-  {
     id: 'ach-2',
+    curve: 'heart',
     serial: 'ART.02',
     icon: 'trophy',
     title: 'Code Like Her — 1st Place',
@@ -284,6 +278,7 @@ export const achievements: Achievement[] = [
   },
   {
     id: 'ach-3',
+    curve: 'flower',
     serial: 'ART.03',
     icon: 'award',
     title: 'Capture The Flag — 2nd Place',
@@ -292,16 +287,17 @@ export const achievements: Achievement[] = [
   },
   {
     id: 'ach-4',
+    curve: 'star',
     serial: 'ART.04',
     icon: 'award',
     title: 'Recognized for Ownership & Impact',
     detail:
-      'Recognized at Nouryon and Barclays for taking ownership of complex work, solving problems independently, learning new technologies quickly, and making a meaningful impact on the team.',
+      'Recognized at Nouryon and Barclays for taking ownership of complex work, solving problems independently, learning new technologies quickly and making a meaningful impact on the team.',
   },
 ]
 
 export const contact = {
   chapter: '06',
   title: 'Let’s talk tech and ideas',
-  note: 'I’m always open to interesting problems, thoughtful collaborations, and good conversations.',
+  note: 'I’m always open to interesting problems, thoughtful collaborations and good conversations.',
 }
