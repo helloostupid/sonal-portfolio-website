@@ -268,6 +268,15 @@ export interface Achievement {
 
 export const achievements: Achievement[] = [
   {
+    id: 'ach-5',
+    curve: 'knot',
+    serial: 'ART.01',
+    icon: 'trophy',
+    title: 'Techfest, IIT Bombay — 2nd Place',
+    detail:
+      'Won 2nd place with my team at a hackathon hosted by TrueFoundry. We built an agentic finance platform on TrueForge that explains its decisions, cites its sources and guards against prompt injection.',
+  },
+  {
     id: 'ach-2',
     curve: 'heart',
     serial: 'ART.02',

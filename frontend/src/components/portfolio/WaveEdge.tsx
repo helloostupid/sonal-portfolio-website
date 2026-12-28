@@ -14,10 +14,11 @@ const EDGE = `${sine(66)}V0H0Z`
 const LINE = sine(92)
 
 /**
- * The yellow of the hero ends in a sine wave. Scrolling slides it sideways and
+ * Yellow ends in a sine wave: under the hero, or flipped at the bottom of a
+ * section that leads into yellow. Scrolling slides it sideways and
  * swells it a little, using transforms only.
  */
-export function WaveEdge() {
+export function WaveEdge({ side = 'top' }: { side?: 'top' | 'bottom' }) {
   const ref = useRef<HTMLDivElement>(null)
   const still = useReducedMotion()
   const { scrollY, scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
@@ -28,7 +29,7 @@ export function WaveEdge() {
   const lineX = useTransform(glide, [0, 1], [0, -PERIOD * 1.07])
 
   return (
-    <div ref={ref} aria-hidden className="pointer-events-none absolute inset-x-0 -top-px h-[210px] overflow-hidden">
+    <div ref={ref} aria-hidden className={`pointer-events-none absolute inset-x-0 h-[210px] overflow-hidden ${side === 'top' ? '-top-px' : '-bottom-px -scale-y-100'}`}>
       <div className="origin-top-left max-sm:scale-[0.62]">
         <motion.svg width={LENGTH} height={210} className="block max-w-none" style={still ? undefined : { scaleY: swell, originY: 0 }}>
           <motion.path d={EDGE} fill="#ffd530" style={still ? undefined : { x: edgeX }} />
