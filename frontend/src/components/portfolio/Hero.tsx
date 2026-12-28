@@ -62,7 +62,7 @@ export function Hero() {
           <div className="mt-auto flex flex-col text-center">
             <h1 className="flex flex-col justify-center gap-x-[0.1em] text-[min(25vw,18svh)] leading-[0.95] tracking-[-0.035em] lg:flex-row lg:text-[min(14.4vw,25svh)] lg:leading-[1.05]">
               {['Sonal', 'Gholap'].map((w) => (
-                <span key={w} data-word className="block overflow-hidden pr-[0.12em] pl-[0.08em] pb-[0.2em] not-last:max-lg:-mb-[0.2em] lg:pb-[0.14em]">
+                <span key={w} data-word className="-mr-[0.18em] block overflow-hidden pr-[0.3em] pl-[0.08em] pb-[0.2em] not-last:max-lg:-mb-[0.2em] lg:pb-[0.14em]">
                   <span className="block">{w}</span>
                 </span>
               ))}
