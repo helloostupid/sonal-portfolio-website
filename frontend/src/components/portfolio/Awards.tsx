@@ -91,7 +91,7 @@ export function Awards() {
   return (
     <section id="achievements" className="graph-pink relative bg-blush">
       <div className="shell py-24 lg:py-36">
-        <h2 className="text-[clamp(2.4rem,5.600vw,5.4rem)] leading-[1.02] tracking-[-0.02em]">Awards, one curve each</h2>
+        <h2 className="text-[clamp(2.4rem,5.600vw,5.4rem)] leading-[1.02] tracking-[-0.02em]">A few wins</h2>
         <ul className="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-20">
           {achievements.map((a) => (
             <Award key={a.id} item={a} curve={CURVES[a.curve]} />

@@ -65,7 +65,7 @@ export function Work() {
     <section ref={root} id="work" className={`graph-pink relative bg-blush ${stacked ? '' : 'h-[270svh]'}`}>
       <div className={stacked ? 'relative pt-20' : 'sticky top-0 h-svh overflow-hidden'}>
         <div className="shell pointer-events-none relative z-10 pt-6 sm:pt-12 short:sm:pt-7">
-          <h2 className="text-[clamp(2.3rem,5.6vw,5.4rem)] leading-none tracking-[-0.02em] max-lg:pr-14 lg:short:text-6xl">Work, plotted over time</h2>
+          <h2 className="text-[clamp(2.3rem,5.6vw,5.4rem)] leading-none tracking-[-0.02em] max-lg:pr-14 lg:short:text-6xl">Where I’ve worked</h2>
           {stacked ? (
             <div className="mt-10 grid gap-10 md:grid-cols-3">
               {roles.map((r) => (
